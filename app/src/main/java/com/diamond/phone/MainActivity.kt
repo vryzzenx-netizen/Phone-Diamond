@@ -21,14 +21,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.graphics.*
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.unit.IntOffset
 import kotlin.math.abs
 import kotlin.math.min
 
@@ -68,10 +66,7 @@ half4 main(float2 p) {
         clamp(p - bend * dispersion, float2(0.0), resolution)
     );
 
-    float fresnel = pow(
-        1.0 - abs(normal.y),
-        3.0
-    );
+    float fresnel = pow(1.0 - abs(normal.y), 3.0);
 
     float facets = pow(
         abs(sin(uv.x * 32.0 + uv.y * 19.0)),
@@ -87,7 +82,6 @@ half4 main(float2 p) {
                 + pressed * 0.05;
 
     half3 rgb = half3(r.r, g.g, b.b);
-
     rgb += half3(0.20, 0.28, 0.42) * shine;
 
     return half4(rgb, 0.96);
@@ -95,7 +89,6 @@ half4 main(float2 p) {
 """
 
 class MainActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -297,9 +290,7 @@ fun PhoneApp() {
                             context.startActivity(
                                 Intent(
                                     Intent.ACTION_DIAL,
-                                    Uri.parse(
-                                        "tel:${Uri.encode(number)}"
-                                    )
+                                    Uri.parse("tel:${Uri.encode(number)}")
                                 )
                             )
                         }
@@ -324,11 +315,7 @@ fun PhoneApp() {
                         Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            "C",
-                            color = White,
-                            fontSize = 20.sp
-                        )
+                        Text("C", color = White, fontSize = 20.sp)
                     }
                 }
             }
@@ -477,7 +464,7 @@ fun GlassPanel(
             .drawWithCache {
                 val shader = RuntimeShader(DIAMOND_SHADER)
 
-                val environment = if (green) {
+                val colors = if (green) {
                     intArrayOf(
                         android.graphics.Color.rgb(20, 120, 85),
                         android.graphics.Color.rgb(50, 220, 145),
@@ -498,7 +485,7 @@ fun GlassPanel(
                         0f,
                         size.width,
                         size.height,
-                        environment,
+                        colors,
                         null,
                         Shader.TileMode.CLAMP
                     )
@@ -526,9 +513,10 @@ fun GlassPanel(
                 onDrawBehind {
                     drawRoundRect(
                         brush = brush,
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(
-                            radius.toPx()
-                        )
+                        cornerRadius =
+                            androidx.compose.ui.geometry.CornerRadius(
+                                radius.toPx()
+                            )
                     )
                 }
             }
